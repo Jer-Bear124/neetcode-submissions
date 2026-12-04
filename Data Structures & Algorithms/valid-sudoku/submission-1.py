@@ -1,0 +1,25 @@
+from collections import defaultdict
+
+class Solution:
+    def isValidSudoku(self, board: List[List[str]]) -> bool:
+
+        # use hash sets to determine membership
+        # use floor division (//) by 3 to get the grid
+        rows = defaultdict(set)
+        cols = defaultdict(set)
+        grids = defaultdict(set)
+        
+        # loop through rows
+        for r in range(len(board)):
+            for c in range(len(board[r])):
+                if board[r][c] == '.':
+                    continue
+                if (board[r][c] in rows[r] 
+                    or board[r][c] in cols[c]
+                    or board[r][c] in grids[(r // 3, c // 3)]):
+                    return False
+                else:
+                    rows[r].add(board[r][c])
+                    cols[c].add(board[r][c])
+                    grids[(r // 3, c // 3)].add(board[r][c])
+        return True
